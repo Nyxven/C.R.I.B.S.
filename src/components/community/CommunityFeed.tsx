@@ -33,7 +33,7 @@ function Composer({ parentId, onDone, label }: { parentId?: string; onDone: () =
         <div role="group" aria-label="Ideas to start a post" className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1">
           {POST_STARTERS.map((s) => (
             <button key={s} type="button" onClick={() => { setBody(s); box.current?.focus(); }}
-              className="min-h-10 shrink-0 rounded-full border-2 border-tint-purple bg-white px-3 text-sm font-bold text-brand hover:border-brand">{s.replace(/[:\s]+$/, "")}…</button>
+              className="min-h-10 shrink-0 rounded-full border-2 border-tint-purple bg-surface px-3 text-sm font-bold text-brand hover:border-brand">{s.replace(/[:\s]+$/, "")}…</button>
           ))}
         </div>
       )}
@@ -109,7 +109,7 @@ function PostCard({ p, isReply, onChanged }: { p: FeedPost; isReply?: boolean; o
         <div role="group" aria-label="Report reason" className="flex flex-wrap gap-2 rounded-2xl bg-cream p-3">
           <p className="w-full text-sm font-bold text-ink-soft">What is wrong with this post?</p>
           {REPORT_REASONS.map((reason) => (
-            <button key={reason} type="button" disabled={pending} className="min-h-11 rounded-full border-2 border-field bg-white px-3 text-sm font-bold"
+            <button key={reason} type="button" disabled={pending} className="min-h-11 rounded-full border-2 border-field bg-surface px-3 text-sm font-bold"
               onClick={() => start(async () => { const r = await reportPostAction({ postId: p.id, reason }); setReporting(false); setMsg(r.ok ? { ok: true, text: "Thank you. A moderator will look at it." } : { ok: false, text: r.error }); })}>{REASON_LABELS[reason]}</button>
           ))}
         </div>

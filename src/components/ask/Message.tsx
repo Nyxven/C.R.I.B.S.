@@ -29,7 +29,7 @@ export function Message({ message, onRetry, onRate }: { message: ChatMessage; on
 
   return (
     <div className="flex items-start justify-start gap-2">
-      <span aria-hidden="true" className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-line"><Logo size={22} alt="" /></span>
+      <span aria-hidden="true" className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface shadow-sm ring-1 ring-line"><Logo size={22} alt="" /></span>
       <div className={`card max-w-[calc(100%-2.75rem)] space-y-3 rounded-tl-lg p-4 ${emergency ? "border-2 border-coral bg-tint-coral" : ""}`}>
         {emergency && <p className="flex items-center gap-2 font-extrabold text-coral-dark"><PhoneCall size={20} aria-hidden="true" /> {t("ask.emergency")}</p>}
         {text === "" && streaming ? (
@@ -41,7 +41,7 @@ export function Message({ message, onRetry, onRate }: { message: ChatMessage; on
         {message.sources.length > 0 && (
           <div className="flex flex-wrap gap-2" aria-label={t("ask.sources")}>
             {message.sources.map((s) => (
-              <Link key={s.id} href={s.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-tint-purple px-3 text-sm font-bold text-brand hover:bg-white hover:ring-2 hover:ring-brand">
+              <Link key={s.id} href={s.href} className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-tint-purple px-3 text-sm font-bold text-brand hover:bg-surface hover:ring-2 hover:ring-brand">
                 <BookOpen size={16} aria-hidden="true" /> {s.title}
               </Link>
             ))}

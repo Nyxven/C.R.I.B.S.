@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink, Phone, Siren } from "lucide-react";
 import { BackLink } from "@/components/ui/BackLink";
@@ -38,6 +39,7 @@ export default async function FindPage() {
           <li>{t("wander.4")}</li>
         </ol>
         <a href={`tel:${EMERGENCY_NUMBER}`} className="btn-primary w-full bg-coral-dark"><Phone size={18} aria-hidden="true" /> {t("wander.call", { n: EMERGENCY_NUMBER })}</a>
+        <Link href="/hotlines" className="btn-secondary w-full"><Phone size={18} aria-hidden="true" /> {t("nav.hotlines")}</Link>
       </section>
 
       <section className="card space-y-3 p-5" aria-labelledby="net-title">

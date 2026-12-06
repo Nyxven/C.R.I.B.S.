@@ -69,8 +69,8 @@ export function OtpInput({ label, onComplete, onChange, disabled, invalid, descr
           onKeyDown={(e) => onKeyDown(e, i)}
           onPaste={(e) => { e.preventDefault(); go(applyPaste(s, i, e.clipboardData.getData("text"))); }}
           onFocus={(e) => e.currentTarget.select()}
-          className={`h-14 w-11 rounded-2xl border-2 bg-white text-center font-display text-2xl font-bold text-ink outline-none transition focus:ring-4 disabled:opacity-60 sm:h-16 sm:w-14 ${
-            invalid ? "border-red-700 bg-red-50 focus:ring-red-700/30" : "border-field focus:border-brand focus:ring-brand/30"
+          className={`h-14 w-11 rounded-2xl border-2 bg-surface text-center font-display text-2xl font-bold text-ink outline-none transition focus:ring-4 disabled:opacity-60 sm:h-16 sm:w-14 ${
+            invalid ? "border-coral-dark bg-tint-coral focus:ring-coral-dark/30" : "border-field focus:border-brand focus:ring-brand/30"
           }`}
         />
       ))}

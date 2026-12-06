@@ -1,10 +1,20 @@
-// Apple Find My "Share Item Location" links. Pure. CRIBS never reads the location itself: it only keeps the
-// link the parent made in Find My and opens it on Apple's own page.
-export const FIND_MY_DAYS = 7; // Apple ends a shared item link after about 7 days
+// "Share Item Location" links from Apple Find My or Google Find Hub. Pure. CRIBS never reads the location itself:
+// it only keeps the link the parent made and opens it on Apple's or Google's own page.
+export const FIND_MY_DAYS = 7; // both Apple and Google end a shared item link after 7 days
 const DAY = 86_400_000;
-const ALLOWED = ["apple.com", "icloud.com"];
+const APPLE = ["apple.com", "icloud.com"];
+const GOOGLE = ["google.com", "share.google", "g.co"];
+const GOOGLE_REDIRECTS = /^\/(url|search|imgres|amp)(\/|$)/i; // google.com pages that send you on to other sites
 
-/** A clean https link on Apple's own sites, or null. Rejects other sites, logins in the URL and odd lengths. */
+export type FindNetwork = "apple" | "google";
+const onDomain = (host: string, list: string[]) => list.some((d) => host === d || host.endsWith(`.${d}`));
+
+/** Which network a saved link belongs to. */
+export function findMyNetwork(url: string): FindNetwork {
+  try { return onDomain(new URL(url).hostname.toLowerCase(), GOOGLE) ? "google" : "apple"; } catch { return "apple"; }
+}
+
+/** A clean https link on Apple's or Google's own sites, or null. Rejects other sites, redirects, logins in the URL and odd lengths. */
 export function parseFindMyUrl(raw: unknown): string | null {
   if (typeof raw !== "string") return null;
   const text = raw.trim();
@@ -13,7 +23,8 @@ export function parseFindMyUrl(raw: unknown): string | null {
   try { u = new URL(text); } catch { return null; }
   if (u.protocol !== "https:" || u.username || u.password || u.port) return null;
   const host = u.hostname.toLowerCase();
-  if (!ALLOWED.some((d) => host === d || host.endsWith(`.${d}`))) return null;
+  if (onDomain(host, GOOGLE)) { if (GOOGLE_REDIRECTS.test(u.pathname)) return null; }
+  else if (!onDomain(host, APPLE)) return null;
   return u.toString();
 }
 

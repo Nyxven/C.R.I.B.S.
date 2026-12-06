@@ -1,3 +1,4 @@
+import { THEME_CHOICES } from "@/lib/domain/theme";
 import { Baby, BellRing, FileText, History, Languages, LifeBuoy, Lock, ScrollText, SlidersHorizontal, Type, User } from "lucide-react";
 import { getT } from "@/lib/i18n/server";
 import { getLocale } from "@/lib/i18n/server";
@@ -30,7 +31,7 @@ export default async function Page() {
         <NotificationsSwitch initial={prefs.notifOn} />
         <RowLink href="/settings/notifications" icon={BellRing} title={t("settings.push")} sub={t("settings.pushSub")} />
         <RowLink href="/settings/home" icon={SlidersHorizontal} title={t("settings.layout")} sub={t("settings.layoutSub")} />
-        <RowLink href="/settings/appearance" icon={Type} title={t("settings.textSize")} sub={TEXT_SIZES.find((s) => s.value === normalizeTextSize(prefs.textSize))?.label} />
+        <RowLink href="/settings/appearance" icon={Type} title={t("settings.appearance")} sub={`${THEME_CHOICES.find((c) => c.value === prefs.theme)?.label} · ${TEXT_SIZES.find((s) => s.value === normalizeTextSize(prefs.textSize))?.label}`} />
         <RowLink href="/settings/language" icon={Languages} title={t("lang.title")} sub={LOCALES.find((l) => l.value === locale)?.native} />
         <RowLink href="/ask/history" icon={History} title={t("settings.askHistory")} sub={t("settings.askHistorySub")} />
       </SettingsGroup>

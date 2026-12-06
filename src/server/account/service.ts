@@ -1,3 +1,4 @@
+import { normalizeTheme, type Theme } from "@/lib/domain/theme";
 import { buildExport, exportFileName } from "@/lib/account/export";
 import { passwordChangedEmail, sendMail } from "@/lib/mail";
 import type { AbuseGuard } from "@/lib/security/guard";
@@ -94,7 +95,7 @@ export async function updateSettings(userId: string, input: unknown): Promise<Re
 }
 
 /** What the Settings screen needs to show: the current switches. */
-export async function getPreferences(userId: string): Promise<{ notifOn: boolean; remindRead: boolean; remindLog: boolean; displayName: string; relationship: string; textSize: number; homeLayout: HomeLayout }> {
+export async function getPreferences(userId: string): Promise<{ notifOn: boolean; remindRead: boolean; remindLog: boolean; displayName: string; relationship: string; textSize: number; theme: Theme; homeLayout: HomeLayout }> {
   const prof = await onboarding.getProfile(userId);
-  return { notifOn: prof?.notifOn ?? true, remindRead: prof?.remindRead ?? true, remindLog: prof?.remindLog ?? true, displayName: prof?.displayName ?? "", relationship: prof?.relationship ?? "", textSize: prof?.textSize ?? 100, homeLayout: normalizeLayout(prof?.homeLayout) };
+  return { notifOn: prof?.notifOn ?? true, remindRead: prof?.remindRead ?? true, remindLog: prof?.remindLog ?? true, displayName: prof?.displayName ?? "", relationship: prof?.relationship ?? "", textSize: prof?.textSize ?? 100, theme: normalizeTheme(prof?.theme), homeLayout: normalizeLayout(prof?.homeLayout) };
 }

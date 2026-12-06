@@ -6,7 +6,7 @@ export function ProgressBar({ progress, locale = "en" }: { progress: ModuleProgr
   return (
     <div>
       <p className="text-sm font-bold">{localProgress(progress, locale)}</p>
-      <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/70" aria-hidden="true">
+      <div className="mt-1 h-2 overflow-hidden rounded-full bg-surface/70" aria-hidden="true">
         <div className="h-full rounded-full transition-[width] duration-200" style={{ width: `${progress.percent}%`, background: "var(--ribbon)" }} />
       </div>
     </div>

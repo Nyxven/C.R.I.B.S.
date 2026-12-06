@@ -33,13 +33,13 @@ export default async function Article({ params }: { params: Promise<{ module: st
       <BackLink href={`/learn/${a.moduleId}`}>{localModuleShort(a.moduleId, a.moduleShortName, locale)}</BackLink>
       <header className={`rise space-y-3 rounded-3xl p-5 ${box}`}>
         <p className="flex items-center gap-2 font-bold text-ink">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white shadow-sm" aria-hidden="true"><Icon size={20} /></span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-surface shadow-sm" aria-hidden="true"><Icon size={20} /></span>
           {localModuleShort(a.moduleId, a.moduleShortName, locale)}
         </p>
         <h1 className="h-page" lang={locale === "fil" && a.titleFil ? "fil" : "en"}>{localTitle(a, locale)}</h1>
         <div className="flex flex-wrap gap-2">
-          {at >= 0 && <p className="chip bg-white">{t("article.guideOf", { n: at + 1, total: list.length })}</p>}
-          <p className="chip bg-white">{localReadTime(a.readTime, locale)}</p>{isExpertReviewed(a) && <p className="chip bg-white">{t("article.reviewed")}</p>}</div>
+          {at >= 0 && <p className="chip bg-surface">{t("article.guideOf", { n: at + 1, total: list.length })}</p>}
+          <p className="chip bg-surface">{localReadTime(a.readTime, locale)}</p>{isExpertReviewed(a) && <p className="chip bg-surface">{t("article.reviewed")}</p>}</div>
       </header>
       <div className="prose-cribs" lang={locale === "fil" && a.htmlFil ? "fil" : "en"} dangerouslySetInnerHTML={{ __html: localHtml(a, locale) }} />
       <ArticleActions slug={a.slug} initial={entry} />

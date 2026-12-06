@@ -10,6 +10,7 @@ import { Loader } from "@/components/Loader";
 import { LOADER_COOKIE } from "@/config/ui";
 import { Logo } from "@/components/Logo";
 import { textSizeCss } from "@/lib/domain/textSize";
+import { themeCss } from "@/lib/domain/theme";
 import { getPreferences } from "@/server/account/service";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -23,7 +24,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // New accounts build their child profile first.
   if (!(await isOnboarded(session.user.id))) redirect("/onboarding");
   // The person's text size: one root font-size rule, rendered on the server so there is no flash. Nothing is added for Standard.
-  const sizeCss = textSizeCss((await getPreferences(session.user.id)).textSize);
+  const prefs = await getPreferences(session.user.id);
+  // Text size and light/dark look are each one small CSS rule, so the first paint is already right.
+  const sizeCss = textSizeCss(prefs.textSize) + themeCss(prefs.theme);
   return (
     <>
     {sizeCss && <style>{sizeCss}</style>}

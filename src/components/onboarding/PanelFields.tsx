@@ -1,10 +1,10 @@
 import {
-  CALMING_IDEAS, CHALLENGES, COMM_LEVELS, COMM_TOOLS, INTEREST_IDEAS, JOURNEY_STAGES, MAX_CHALLENGES, PRONOUNS, RELATIONSHIPS,
-  SCHOOL_SETTINGS, SENSORY_KEYS, SENSORY_MODES, TAG_NETWORKS, THERAPIST, WANDERING, appendIdea, toggleValue,
+  APP_LANGUAGES, CALMING_IDEAS, CHALLENGES, COMM_LEVELS, COMM_TOOLS, DIAGNOSED_BY, INTEREST_IDEAS, JOURNEY_STAGES, MAX_CHALLENGES,
+  PRONOUNS, RELATIONSHIPS, SCHOOL_SETTINGS, SENSORY_KEYS, SENSORY_MODES, TAG_NETWORKS, THERAPIST, WANDERING, YES_NO,
+  ageFromBirthDate, ageText, appendIdea, toggleValue,
   type OnboardingData, type Option,
 } from "@/lib/domain/onboarding";
 import type { PanelId } from "@/lib/domain/panels";
-import { AgePicker } from "./AgePicker";
 import { Choice, Group, TextField } from "./controls";
 
 // Short button text for the sensory rows (the saved values and review wording do not change).
@@ -32,7 +32,7 @@ function IdeaChips({ label, ideas, onAdd }: { label: string; ideas: readonly str
     <div role="group" aria-label={label} className="flex flex-wrap gap-2">
       {ideas.map((idea) => (
         <button key={idea} type="button" onClick={() => onAdd(idea)} aria-label={`Add ${idea.toLowerCase()}`}
-          className="min-h-11 rounded-full border-2 border-field bg-white px-4 text-sm font-bold text-ink transition-transform duration-150 active:scale-[.97]">
+          className="min-h-11 rounded-full border-2 border-field bg-surface px-4 text-sm font-bold text-ink transition-transform duration-150 active:scale-[.97]">
           + {idea}
         </button>
       ))}
@@ -43,6 +43,9 @@ function IdeaChips({ label, ideas, onAdd }: { label: string; ideas: readonly str
 /** The input(s) for exactly one onboarding question. The question text itself comes from PANEL_COPY. */
 export function PanelFields({ id, data, update, tagName }: Props) {
   switch (id) {
+    case "language":
+      return <Radios name="language" list={APP_LANGUAGES} value={data.language} optional={false} onPick={(v) => update({ language: v as OnboardingData["language"] })} />;
+
     case "name":
       return <TextField id="displayName" label="Your first name" hideLabel value={data.displayName} maxLength={60} autoComplete="given-name" onChange={(displayName) => update({ displayName })} />;
 
@@ -52,14 +55,47 @@ export function PanelFields({ id, data, update, tagName }: Props) {
     case "nickname":
       return <TextField id="nickname" label="Your child's name or nickname" hideLabel value={data.nickname} maxLength={40} autoComplete="off" onChange={(nickname) => update({ nickname })} />;
 
-    case "age":
-      return <AgePicker value={data.ageYears} onChange={(ageYears) => update({ ageYears })} />;
+    case "birthday": {
+      const age = data.birthDate ? ageFromBirthDate(data.birthDate) : data.ageYears;
+      const today = new Date().toISOString().slice(0, 10);
+      return (
+        <div className="space-y-3">
+          <label htmlFor="birthDate" className="sr-only">Your child&apos;s birthday</label>
+          <input id="birthDate" type="date" className="field text-lg" value={data.birthDate} max={today} min="2000-01-01"
+            onChange={(e) => { const birthDate = e.target.value; update({ birthDate, ageYears: birthDate ? ageFromBirthDate(birthDate) : data.ageYears }); }} />
+          <p aria-live="polite" className="text-sm font-bold text-ink-soft">{age !== null && age >= 0 && age <= 18 ? `Age: ${ageText(age)}` : ""}</p>
+        </div>
+      );
+    }
 
     case "pronouns":
       return <Radios name="pronouns" list={PRONOUNS} value={data.pronouns} onPick={(v) => update({ pronouns: v as OnboardingData["pronouns"] })} />;
 
     case "journey":
       return <Radios name="journey" list={JOURNEY_STAGES} value={data.journeyStage} onPick={(v) => update({ journeyStage: v as OnboardingData["journeyStage"] })} />;
+
+    case "diagnosis":
+      return (
+        <div className="space-y-5">
+          <Group legend="Who diagnosed your child?">
+            <Radios name="diagnosedBy" list={DIAGNOSED_BY} value={data.diagnosedBy} onPick={(v) => update({ diagnosedBy: v as OnboardingData["diagnosedBy"] })} />
+          </Group>
+          <TextField id="diagnosis" label="What was the diagnosis?" value={data.diagnosis} maxLength={120} autoComplete="off"
+            hint="For example: Autism Spectrum Disorder, level 1" onChange={(diagnosis) => update({ diagnosis })} />
+        </div>
+      );
+
+    case "medication":
+      return (
+        <div className="space-y-5">
+          <Radios name="takesMedication" list={YES_NO} value={data.takesMedication} cols={2}
+            onPick={(v) => update({ takesMedication: v as OnboardingData["takesMedication"], ...(v === "yes" ? {} : { medications: "" }) })} />
+          {data.takesMedication === "yes" && (
+            <TextField id="medications" label="Which medicines?" value={data.medications} maxLength={200} autoComplete="off"
+              hint="Name and dose, for example: Risperidone 0.5 mg" onChange={(medications) => update({ medications })} />
+          )}
+        </div>
+      );
 
     case "commLevel":
       return <Radios name="commLevel" list={COMM_LEVELS} value={data.communicationLevel} onPick={(v) => update({ communicationLevel: v as OnboardingData["communicationLevel"] })} />;

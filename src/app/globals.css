@@ -13,6 +13,7 @@
 
   /* Text-safe darker shades (4.5:1 or more on white and cream). Use these for words. */
   --color-brand: #5B49A8;
+  --color-brand-solid: #5B49A8; /* filled badges and switches with white on top: stays dark in dark mode */
   --color-purple-dark: #5B49A8;
   --color-coral-dark: #B8441A;
   --color-sage-dark: #3F6212;
@@ -31,6 +32,7 @@
   --color-ink: #372F4A;
   --color-ink-soft: #5A5270;
   --color-cream: #FFF8F1;
+  --color-surface: #FFFFFF; /* cards, fields, sheets (dark mode swaps it) */
   --color-line: #EADFD3;   /* dividers only */
   --color-field: #8A819C;  /* input borders: 3:1 or more against the page */
 
@@ -60,7 +62,7 @@ html, body { height: 100%; }
 }
 .skip-link {
   position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .75rem 1rem; border-radius: 12px;
-  background: #fff; color: var(--color-brand); font-weight: 800; border: 2px solid var(--color-brand);
+  background: var(--color-surface); color: var(--color-brand); font-weight: 800; border: 2px solid var(--color-brand);
 }
 .skip-link:focus { top: .75rem; }
 
@@ -80,17 +82,17 @@ html, body { height: 100%; }
   .btn-secondary {
     display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
     min-height: 52px; padding: 0 1.5rem; border-radius: 999px; font-weight: 800;
-    color: var(--color-brand); background: #fff; border: 2px solid var(--color-brand); cursor: pointer;
+    color: var(--color-brand); background: var(--color-surface); border: 2px solid var(--color-brand); cursor: pointer;
   }
   .btn-secondary:active { transform: scale(.97); }
   .field {
-    width: 100%; min-height: 52px; border: 2px solid var(--color-field); background: #fff;
+    width: 100%; min-height: 52px; border: 2px solid var(--color-field); background: var(--color-surface);
     border-radius: 16px; padding: 0 1rem; font-size: 1rem; color: var(--color-ink);
   }
   /* One focus ring: the border turns brand purple and a soft halo sits around it (no second outline). */
   .field:focus-visible { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 4px var(--ring); }
   .card {
-    background: #fff; border: 1px solid var(--color-line); border-radius: 24px;
+    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 24px;
     box-shadow: 0 8px 20px -14px rgba(55, 47, 74, .45);
   }
   .chip {
@@ -99,7 +101,7 @@ html, body { height: 100%; }
   }
   /* Search: icon, input and button are one control, so nothing can overlap. */
   .search {
-    display: flex; align-items: center; gap: .5rem; min-height: 56px; background: #fff; border: 2px solid var(--color-field);
+    display: flex; align-items: center; gap: .5rem; min-height: 56px; background: var(--color-surface); border: 2px solid var(--color-field);
     border-radius: 999px; padding: .25rem .25rem .25rem 1.1rem; transition: border-color .15s, box-shadow .15s;
   }
   .search:focus-within { border-color: var(--color-brand); box-shadow: 0 0 0 4px var(--ring); }
@@ -193,7 +195,7 @@ html, body { height: 100%; }
 
 /* Settings-style grouped list: one white surface per group, rows divided by a hairline. No cards inside cards. */
 .section-label { font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; color: var(--color-ink); padding: 0 .25rem .5rem; }
-.list-group { background: #fff; border: 1px solid var(--color-line); border-radius: 20px; overflow: hidden; }
+.list-group { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 20px; overflow: hidden; }
 .list-group > * + * { border-top: 1px solid var(--color-line); }
 .list-row {
   display: flex; align-items: center; gap: .875rem; min-height: 64px; padding: .75rem 1rem; width: 100%; text-align: left;
@@ -211,7 +213,7 @@ a.list-row:hover, button.list-row:hover { background: var(--color-cream); }
 
 /* Loading placeholder. Shape only; screen readers get a status line from the page. */
 @keyframes shimmer { to { background-position: -200% 0; } }
-.skeleton { border-radius: 12px; background: linear-gradient(90deg, #EFE6DB 25%, #F8F1E8 45%, #EFE6DB 65%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.skeleton { border-radius: 12px; background: linear-gradient(90deg, var(--skel-a, #EFE6DB) 25%, var(--skel-b, #F8F1E8) 45%, var(--skel-a, #EFE6DB) 65%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
 
 /* Messages that carry an icon and words, never color alone. */
 .notice { display: flex; gap: .75rem; align-items: flex-start; padding: .875rem 1rem; border-radius: 16px; font-weight: 600; }
@@ -229,13 +231,13 @@ a.list-row:hover, button.list-row:hover { background: var(--color-cream); }
 
 /* Modal dialogs (native <dialog>): focus trap and Esc come from the browser. */
 /* margin:auto: the CSS reset removes the browser default that centers a dialog. */
-dialog.sheet { margin: auto; border: 0; padding: 0; border-radius: 24px; max-width: min(92vw, 28rem); width: 100%; color: var(--color-ink); background: #fff; box-shadow: 0 24px 60px -20px rgba(55,47,74,.55); animation: rise var(--dur-base) var(--ease-out) both; }
+dialog.sheet { margin: auto; border: 0; padding: 0; border-radius: 24px; max-width: min(92vw, 28rem); width: 100%; color: var(--color-ink); background: var(--color-surface); box-shadow: 0 24px 60px -20px rgba(55,47,74,.55); animation: rise var(--dur-base) var(--ease-out) both; }
 dialog.sheet::backdrop { background: rgba(55, 47, 74, .5); animation: fade var(--dur-base) ease both; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* Walkthrough: the highlight ring follows the real target; the tip sits beside it. */
 .tour-ring { position: fixed; z-index: 70; pointer-events: none; border-radius: 16px; outline: 3px solid #fff; box-shadow: 0 0 0 5px var(--color-brand), 0 0 0 9999px rgba(55, 47, 74, .55); transition: top var(--dur-base) var(--ease-out), left var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), height var(--dur-base) var(--ease-out); }
-.tour-tip { position: fixed; z-index: 71; width: min(20rem, calc(100vw - 1.5rem)); background: #fff; border-radius: 20px; padding: 1rem 1.1rem; box-shadow: 0 18px 44px -14px rgba(55,47,74,.6); animation: rise var(--dur-base) var(--ease-out) both; }
+.tour-tip { position: fixed; z-index: 71; width: min(20rem, calc(100vw - 1.5rem)); background: var(--color-surface); border-radius: 20px; padding: 1rem 1.1rem; box-shadow: 0 18px 44px -14px rgba(55,47,74,.6); animation: rise var(--dur-base) var(--ease-out) both; }
 }
 
 /* Sideways chip rows (Directory filters): the cut-off chip already shows there is more, so the bar is hidden. Still scrolls by touch, wheel and keyboard. */
@@ -248,7 +250,7 @@ dialog.sheet::backdrop { background: rgba(55, 47, 74, .5); animation: fade var(-
 @layer components {
   .suggest-panel {
     position: absolute; inset-inline: 0; top: calc(100% + .5rem); z-index: 30; overflow: hidden;
-    background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem;
+    background: var(--color-surface); border: 1px solid var(--color-line); border-radius: 1.25rem;
     box-shadow: 0 18px 40px -18px rgba(55, 47, 74, .45);
     animation: rise var(--dur-fast) var(--ease-out) both;
   }
@@ -260,7 +262,7 @@ dialog.sheet::backdrop { background: rgba(55, 47, 74, .5); animation: fade var(-
   .suggest-row.is-active { background: var(--color-tint-purple); border-left-color: var(--color-brand); }
   .suggest-chip {
     display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; padding: 0 1rem; cursor: pointer;
-    border-radius: 999px; border: 2px solid var(--color-tint-purple); background: #fff; font-weight: 800; color: var(--color-brand);
+    border-radius: 999px; border: 2px solid var(--color-tint-purple); background: var(--color-surface); font-weight: 800; color: var(--color-brand);
   }
   .suggest-chip.is-active, .suggest-chip:hover { border-color: var(--color-brand); background: var(--color-tint-purple); }
 }
@@ -279,9 +281,9 @@ dialog.sheet.sheet-bottom { margin: auto 0 0; max-width: 100%; border-radius: 24
 
 /* Parent community: a warm composer card with the ribbon on top, and roomy post cards. */
 @layer components {
-  .composer-card { position: relative; overflow: hidden; background: #fff; border-radius: 1.5rem; padding: 1.4rem 1.1rem 1.1rem; box-shadow: 0 16px 36px -22px rgba(55,47,74,.45); }
+  .composer-card { position: relative; overflow: hidden; background: var(--color-surface); border-radius: 1.5rem; padding: 1.4rem 1.1rem 1.1rem; box-shadow: 0 16px 36px -22px rgba(55,47,74,.45); }
   .composer-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: var(--ribbon); }
-  .post-card { background: #fff; border-radius: 1.5rem; padding: 1.1rem; border: 1px solid var(--color-line); box-shadow: 0 10px 26px -20px rgba(55,47,74,.4); }
+  .post-card { background: var(--color-surface); border-radius: 1.5rem; padding: 1.1rem; border: 1px solid var(--color-line); box-shadow: 0 10px 26px -20px rgba(55,47,74,.4); }
 }
 
 /* Taps act at once: no double-tap-to-zoom wait on buttons, links and form controls. */

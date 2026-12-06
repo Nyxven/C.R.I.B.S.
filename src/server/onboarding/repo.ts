@@ -22,7 +22,7 @@ export async function getContact(childId: string): Promise<ContactRow | undefine
   return row;
 }
 
-export async function upsertProfile(userId: string, patch: { displayName: string; relationship: string }) {
+export async function upsertProfile(userId: string, patch: { displayName: string; relationship: string; language?: string }) {
   await db.insert(profile).values({ userId, ...patch }).onConflictDoUpdate({ target: profile.userId, set: patch });
 }
 /** Moves the resume pointer forward, never back. */

@@ -30,7 +30,7 @@ export default async function ModulePage({ params }: { params: Promise<{ module:
     <div className="space-y-6">
       <BackLink href="/home">Home</BackLink>
       <header className={`rise space-y-3 rounded-3xl p-5 ${box}`}>
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ink shadow-sm"><Icon size={24} aria-hidden="true" /></span>
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-surface text-ink shadow-sm"><Icon size={24} aria-hidden="true" /></span>
         <h1 className="h-page">{localModule(m, locale).name}</h1>
         <p className="text-ink-soft">{localModule(m, locale).description}</p>
         <ProgressBar progress={progress} locale={locale} />

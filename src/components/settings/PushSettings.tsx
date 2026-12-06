@@ -34,7 +34,7 @@ function Switch({ id, label, sub, icon: Icon, on, onChange, disabled }: { id: st
         {sub && <span className="row-sub block">{sub}</span>}
       </span>
       <button type="button" role="switch" aria-checked={on} aria-labelledby={`${id}-l`} disabled={disabled} onClick={() => onChange(!on)}
-        className={`relative h-8 w-14 shrink-0 rounded-full border-2 transition-colors duration-200 disabled:opacity-50 ${on ? "border-brand bg-brand" : "border-field bg-white"}`}>
+        className={`relative h-8 w-14 shrink-0 rounded-full border-2 transition-colors duration-200 disabled:opacity-50 ${on ? "border-brand-solid bg-brand-solid" : "border-field bg-surface"}`}>
         <span className={`absolute top-0.5 h-6 w-6 rounded-full transition-all duration-200 ${on ? "left-[26px] bg-white" : "left-0.5 bg-field"}`} />
       </button>
     </div>

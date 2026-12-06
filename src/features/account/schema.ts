@@ -3,7 +3,7 @@ import { z } from "zod";
 import { RELATIONSHIPS } from "@/lib/domain/onboarding";
 import { passwordSchema } from "@/server/auth/validation";
 
-export const THEMES = ["sunrise", "ocean", "meadow", "berry"] as const;
+import { THEMES } from "@/lib/domain/theme";
 export const LANGUAGES = ["en", "fil"] as const;
 
 // Only the fields given change. Strict: unknown keys are rejected, and at least one field is required.

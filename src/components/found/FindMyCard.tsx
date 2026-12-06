@@ -3,12 +3,12 @@ import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ExternalLink, Link2, MapPinned, Trash2 } from "lucide-react";
 import { removeFindMyAction, saveFindMyAction } from "@/features/push/actions";
-import { parseFindMyUrl, type FindMyState } from "@/lib/domain/findmy";
+import { findMyNetwork, parseFindMyUrl, type FindMyState } from "@/lib/domain/findmy";
 import { useT } from "@/lib/i18n/client";
 
 type Link = { url: string; state: FindMyState; until: string } | null;
 
-/** The parent's Find My "Share Item Location" link: one big button that opens Apple's live map, plus how to make a new link. */
+/** The parent's "Share Item Location" link (Apple Find My or Google Find Hub): one big button that opens the live map, plus how to make a new link. */
 export function FindMyCard({ link, childName }: { link: Link; childName: string | null }) {
   const t = useT();
   const router = useRouter();
@@ -39,7 +39,7 @@ export function FindMyCard({ link, childName }: { link: Link; childName: string 
   return (
     <section className="card space-y-4 border-2 border-tint-purple bg-tint-purple/40 p-5" aria-labelledby="findmy-h">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-brand"><MapPinned size={22} aria-hidden="true" /></span>
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-surface text-brand"><MapPinned size={22} aria-hidden="true" /></span>
         <div className="min-w-0">
           <h2 id="findmy-h" className="font-display text-lg font-bold">{t("findmy.title")}</h2>
           <p className="text-ink-soft">{t("findmy.intro")}</p>
@@ -52,6 +52,7 @@ export function FindMyCard({ link, childName }: { link: Link; childName: string 
             <MapPinned size={22} aria-hidden="true" /> {childName ? t("findmy.see", { name: childName }) : t("findmy.seeNoName")} <ExternalLink size={18} aria-hidden="true" />
           </a>
           <p className={`text-sm font-bold ${current.state === "expiring" ? "text-coral-dark" : "text-ink-soft"}`}>
+            {findMyNetwork(current.url) === "google" ? t("findmy.onGoogle") : t("findmy.onApple")} ·{" "}
             {current.state === "expiring" ? t("findmy.expiring") : t("findmy.until", { date: current.until })}
           </p>
         </div>
@@ -59,11 +60,22 @@ export function FindMyCard({ link, childName }: { link: Link; childName: string 
       {current?.state === "expired" && <p className="text-sm font-bold text-coral-dark">{t("findmy.expired")}</p>}
 
       {editing ? (
-        <form onSubmit={save} className="space-y-3 rounded-2xl bg-white p-4">
+        <form onSubmit={save} className="space-y-3 rounded-2xl bg-surface p-4">
           <p className="font-bold">{t("findmy.howTitle")}</p>
-          <ol className="list-decimal space-y-1 pl-5 text-sm">
-            <li>{t("findmy.step1")}</li><li>{t("findmy.step2")}</li><li>{t("findmy.step3")}</li>
-          </ol>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <p className="text-sm font-extrabold">{t("findmy.appleTitle")}</p>
+              <ol className="list-decimal space-y-1 pl-5 text-sm">
+                <li>{t("findmy.step1")}</li><li>{t("findmy.step2")}</li><li>{t("findmy.step3")}</li>
+              </ol>
+            </div>
+            <div>
+              <p className="text-sm font-extrabold">{t("findmy.googleTitle")}</p>
+              <ol className="list-decimal space-y-1 pl-5 text-sm">
+                <li>{t("findmy.gstep1")}</li><li>{t("findmy.gstep2")}</li><li>{t("findmy.gstep3")}</li>
+              </ol>
+            </div>
+          </div>
           <label className="block">
             <span className="mb-1 block text-sm font-bold">{t("findmy.label")}</span>
             <input type="url" inputMode="url" autoComplete="off" spellCheck={false} className="field w-full" placeholder="https://" value={value} onChange={(e) => setValue(e.target.value)} />

@@ -66,7 +66,7 @@ export default function Landing() {
         </ul>
       </section>
 
-      <aside className="flex gap-3 rounded-3xl bg-white p-5 shadow-[0_1px_0_var(--color-line)]">
+      <aside className="flex gap-3 rounded-3xl bg-surface p-5 shadow-[0_1px_0_var(--color-line)]">
         <ShieldCheck size={24} className="mt-0.5 shrink-0 text-mint-dark" aria-hidden="true" />
         <p className="text-ink-soft"><b className="text-ink">A guide, not a doctor.</b> {brand.name} gives general information and does not diagnose or replace licensed professionals. Your child&apos;s details are private to your account.</p>
       </aside>

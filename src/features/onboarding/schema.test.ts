@@ -4,6 +4,27 @@ import { firstMessage, saveStepInput, skipStepInput } from "./schema";
 const parse = (step: string, data: unknown) => saveStepInput.safeParse({ step, data });
 const msg = (step: string, data: unknown) => { const r = parse(step, data); return r.success ? null : firstMessage(r.error); };
 
+describe("new profile details", () => {
+  it("language must be English or Filipino, and defaults to English", () => {
+    const r = parse("about", { displayName: "Ana", relationship: "mother" });
+    expect(r.success && r.data.step === "about" && r.data.data.language).toBe("en");
+    expect(parse("about", { language: "fil", displayName: "Ana", relationship: "mother" }).success).toBe(true);
+    expect(parse("about", { language: "es", displayName: "Ana", relationship: "mother" }).success).toBe(false);
+  });
+  it("checks the birthday", () => {
+    expect(parse("child", { nickname: "Bo", birthDate: "2020-03-14", ageYears: null, pronouns: "" }).success).toBe(true);
+    expect(msg("child", { nickname: "Bo", birthDate: "2020-02-31", ageYears: null, pronouns: "" })).toBe("Please pick a real date.");
+    expect(msg("child", { nickname: "Bo", birthDate: "2999-01-01", ageYears: null, pronouns: "" })).toBe("That date is in the future.");
+  });
+  it("needs medicine names when the answer is Yes, and drops them when it is No", () => {
+    const base = { journeyStage: "diagnosed", diagnosedBy: "psychiatrist", diagnosis: "ASD" };
+    expect(msg("journey", { ...base, takesMedication: "yes", medications: " " })).toBe("Please type the medicine name, or choose No.");
+    const r = parse("journey", { ...base, takesMedication: "no", medications: "Melatonin" });
+    expect(r.success && r.data.step === "journey" && r.data.data.medications).toBe("");
+    expect(parse("journey", { ...base, diagnosedBy: "astrologer" }).success).toBe(false);
+  });
+});
+
 describe("required steps", () => {
   it("needs a name and a relationship", () => {
     expect(parse("about", { displayName: " Ana ", relationship: "mother" }).success).toBe(true);

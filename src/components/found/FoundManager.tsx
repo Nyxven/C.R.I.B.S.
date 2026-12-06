@@ -49,7 +49,7 @@ export function FoundManager({ hasChild, hasContact, tag }: Props) {
         <section className="card space-y-3 p-5" aria-labelledby="qr-title">
           <h2 id="qr-title" className="font-display text-xl font-bold">Your new QR</h2>
           <p className="font-bold text-coral-dark">This is the only time you will see it. Print or save it now. If you lose it, make a new one.</p>
-          <div className="print-area mx-auto w-full max-w-[260px] bg-white p-3" role="img" aria-label="QR code for your if-found page" dangerouslySetInnerHTML={{ __html: fresh.qr }} />
+          <div className="print-area mx-auto w-full max-w-[260px] bg-surface p-3" role="img" aria-label="QR code for your if-found page" dangerouslySetInnerHTML={{ __html: fresh.qr }} />
           <p className="break-all text-sm text-ink-soft">{fresh.url}</p>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => window.print()} className="btn-primary">Print</button>

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import {
-  CHALLENGES, COMM_LEVELS, COMM_TOOLS, JOURNEY_STAGES, MAX_CHALLENGES, PRONOUNS, RELATIONSHIPS, SCHOOL_SETTINGS,
+  APP_LANGUAGES, CHALLENGES, COMM_LEVELS, COMM_TOOLS, DIAGNOSED_BY, JOURNEY_STAGES, YES_NO, birthDateProblem, MAX_CHALLENGES, PRONOUNS, RELATIONSHIPS, SCHOOL_SETTINGS,
   SENSORY_MODES, STEP_IDS, TAG_NETWORKS, THERAPIST, WANDERING, normalizePhone, valuesOf, type Option, type StepId,
 } from "@/lib/domain/onboarding";
 
@@ -13,15 +13,32 @@ const unique = <T>(a: T[]) => [...new Set(a)];
 const mode = z.enum(valuesOf(SENSORY_MODES)).optional();
 
 const about = z.object({
+  language: z.enum(valuesOf(APP_LANGUAGES)).default("en"),
   displayName: z.string().trim().min(1, "Please tell us your name.").max(60, "Please keep your name under 60 characters."),
   relationship: choice(RELATIONSHIPS).refine((v) => v !== "", "Please choose one."),
 });
 const child = z.object({
   nickname: z.string().trim().min(1, "Please add a name or nickname for your child.").max(40, "Please keep this under 40 characters."),
+  birthDate: z.string().trim().max(10).default("")
+    .superRefine((v, ctx) => { const m = birthDateProblem(v); if (m) ctx.addIssue({ code: "custom", message: m }); }),
   ageYears: z.number().int().min(0, "Age can't be negative.").max(18, "This guide is for children up to 18.").nullable(),
   pronouns: choice(PRONOUNS),
 });
-const journey = z.object({ journeyStage: choice(JOURNEY_STAGES) });
+const journey = z
+  .object({
+    journeyStage: choice(JOURNEY_STAGES),
+    diagnosedBy: choice(DIAGNOSED_BY).default(""),
+    diagnosis: text(120).default(""),
+    takesMedication: choice(YES_NO).default(""),
+    medications: text(200).default(""),
+  })
+  .superRefine((v, ctx) => {
+    if (v.takesMedication === "yes" && !v.medications) {
+      ctx.addIssue({ code: "custom", path: ["medications"], message: "Please type the medicine name, or choose No." });
+    }
+  })
+  // Medicine names are only kept while the answer is "Yes".
+  .transform((v) => ({ ...v, medications: v.takesMedication === "yes" ? v.medications : "" }));
 const communication = z.object({
   communicationLevel: choice(COMM_LEVELS),
   commTools: z.array(z.enum(valuesOf(COMM_TOOLS))).max(COMM_TOOLS.length).transform(unique),

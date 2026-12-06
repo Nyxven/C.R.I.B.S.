@@ -2,14 +2,14 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Bookmark, ChevronRight, ClipboardList, HelpCircle, Home, Menu, Settings, ShieldCheck, Smile, Sparkles, Stethoscope, Users, X } from "lucide-react";
+import { Bell, Bookmark, ChevronRight, ClipboardList, HelpCircle, Home, Menu, Phone, Settings, ShieldCheck, Smile, Sparkles, Stethoscope, Users, X } from "lucide-react";
 import { moreItems, navItems } from "@/config/nav";
 import { Logo } from "@/components/Logo";
 import { useT } from "@/lib/i18n/client";
 import type { Key } from "@/lib/i18n/en";
 
-const icons = { home: Home, shield: ShieldCheck, sparkles: Sparkles, stethoscope: Stethoscope, help: HelpCircle, clipboard: ClipboardList, users: Users, bookmark: Bookmark, smile: Smile, bell: Bell, settings: Settings };
-const tint: Record<string, string> = { clipboard: "bg-tint-coral", help: "bg-tint-sage", users: "bg-tint-mint", bookmark: "bg-tint-purple", smile: "bg-tint-yellow", bell: "bg-tint-pink", settings: "bg-tint-purple" };
+const icons = { home: Home, shield: ShieldCheck, sparkles: Sparkles, stethoscope: Stethoscope, help: HelpCircle, clipboard: ClipboardList, users: Users, bookmark: Bookmark, smile: Smile, bell: Bell, settings: Settings, phone: Phone };
+const tint: Record<string, string> = { clipboard: "bg-tint-coral", help: "bg-tint-sage", users: "bg-tint-mint", bookmark: "bg-tint-purple", smile: "bg-tint-yellow", bell: "bg-tint-pink", settings: "bg-tint-purple", phone: "bg-tint-coral" };
 
 export function AppNav() {
   const path = usePathname();
@@ -28,7 +28,7 @@ export function AppNav() {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col overflow-y-auto border-r border-line bg-white/90 p-5 backdrop-blur lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col overflow-y-auto border-r border-line bg-surface/90 p-5 backdrop-blur lg:flex">
         <Link href="/home" aria-label="C.R.I.B.S. home" className="mb-6 flex items-center gap-2 rounded-2xl">
           <Logo size={52} alt="" /><span className="font-display text-xl font-bold">C.R.I.B.S.</span>
         </Link>
@@ -66,7 +66,7 @@ export function AppNav() {
       </aside>
 
       {/* Mobile bottom nav: Home, Find, Ask (center), Specialists, More */}
-      <nav aria-label={t("nav.main")} className="fixed inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-line bg-white px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_26px_-16px_rgba(55,47,74,.55)] lg:hidden">
+      <nav aria-label={t("nav.main")} className="fixed inset-x-0 bottom-0 z-30 rounded-t-3xl border-t border-line bg-surface px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 shadow-[0_-10px_26px_-16px_rgba(55,47,74,.55)] lg:hidden">
         <ul className="mx-auto flex max-w-md items-end justify-between">
           {navItems.map((n) => {
             const on = active(n.href);
@@ -75,7 +75,7 @@ export function AppNav() {
                 <li key={n.href} className="-mt-9 flex flex-1 flex-col items-center">
                   <Link href={n.href} data-tour="ask" aria-label={t("nav.askAria")} aria-current={on ? "page" : undefined}
                     className="flex h-16 w-16 items-center justify-center rounded-full p-[3px] shadow-lg transition active:scale-95" style={{ background: "var(--ribbon)" }}>
-                    <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-white bg-white">
+                    <span className="flex h-full w-full items-center justify-center rounded-full border-2 border-surface bg-surface">
                       <Logo size={42} alt="" />
                     </span>
                   </Link>

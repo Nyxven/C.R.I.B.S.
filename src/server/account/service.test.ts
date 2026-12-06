@@ -121,8 +121,8 @@ describe("exportData", () => {
 
 describe("updateSettings", () => {
   it("passes only the allowed fields through", async () => {
-    expect(await updateSettings("u1", { theme: "ocean", textSize: 120, notifOn: false })).toEqual({ ok: true });
-    expect(s.settings).toEqual([{ theme: "ocean", textSize: 120, notifOn: false }]);
+    expect(await updateSettings("u1", { theme: "dark", textSize: 120, notifOn: false })).toEqual({ ok: true });
+    expect(s.settings).toEqual([{ theme: "dark", textSize: 120, notifOn: false }]);
   });
   it("rejects empty, unknown and out-of-range values without saving", async () => {
     for (const bad of [{}, { theme: "neon" }, { textSize: 300 }, { relationship: "stranger" }, { isAdmin: true }, { displayName: "  " }, { language: "xx" }]) expect((await updateSettings("u1", bad)).ok).toBe(false);

@@ -1,6 +1,6 @@
 import type { FoundFields } from "@/lib/found/card";
 import type { AnyPgColumn } from "drizzle-orm/pg-core";
-import { pgTable, text, timestamp, boolean, integer, jsonb, uniqueIndex, primaryKey, index } from "drizzle-orm/pg-core";
+import { pgTable, text, timestamp, boolean, integer, jsonb, uniqueIndex, primaryKey, index, date } from "drizzle-orm/pg-core";
 
 // --- Auth tables (own implementation; secrets live in env, never in the DB) ---
 export const user = pgTable("user", {
@@ -65,7 +65,12 @@ export const child = pgTable("child", {
   nickname: text("nickname").notNull(),
   pronouns: text("pronouns"), // optional: "she" | "he" | "they"
   ageYears: integer("age_years"),
+  birthDate: date("birth_date", { mode: "string" }), // "YYYY-MM-DD"; ageYears is worked out from it when set
   journeyStage: text("journey_stage"),
+  diagnosedBy: text("diagnosed_by"), // child_psychologist | psychiatrist | pediatric_neurologist | developmental_pediatrician
+  diagnosis: text("diagnosis"), // what the parent typed, e.g. "ASD level 1"
+  takesMedication: text("takes_medication"), // "yes" | "no"
+  medications: text("medications"), // only kept while takesMedication is "yes"; never sent to the AI
   communicationLevel: text("communication_level"),
   commTools: jsonb("comm_tools").$type<string[]>().default([]),
   sensory: jsonb("sensory").$type<Record<string, "seeks" | "avoids" | "none">>().default({}),

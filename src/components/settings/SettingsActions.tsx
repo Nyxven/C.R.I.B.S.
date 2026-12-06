@@ -36,8 +36,8 @@ export function NotificationsSwitch({ initial }: { initial: boolean }) {
           <span id="notif-sub" className="row-sub block">{t("settings.notifSub")}</span>
         </span>
         <button type="button" role="switch" aria-checked={on} aria-labelledby="notif-label" aria-describedby="notif-sub" disabled={pending} onClick={toggle}
-          className={`relative h-8 w-14 shrink-0 rounded-full border-2 transition-colors duration-200 ${on ? "border-brand bg-brand" : "border-field bg-white"}`}>
-          <span className={`absolute top-0.5 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-200 ${on ? "left-[26px] bg-white text-brand" : "left-0.5 bg-field text-white"}`}>
+          className={`relative h-8 w-14 shrink-0 rounded-full border-2 transition-colors duration-200 ${on ? "border-brand-solid bg-brand-solid" : "border-field bg-surface"}`}>
+          <span className={`absolute top-0.5 flex h-6 w-6 items-center justify-center rounded-full transition-all duration-200 ${on ? "left-[26px] bg-white text-brand-solid" : "left-0.5 bg-field text-white"}`}>
             {on && <Check size={14} aria-hidden="true" />}
           </span>
           <span className="sr-only">{on ? t("settings.on") : t("settings.off")}</span>

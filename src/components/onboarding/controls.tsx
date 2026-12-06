@@ -16,7 +16,7 @@ export function Choice({
         // A radio cannot be unticked by the browser; tapping the chosen one again clears an optional answer.
         onClick={() => { if (type === "radio" && checked && onClear) onClear(); }}
       />
-      <span className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-field bg-white py-3 text-center font-bold ${compact ? "px-2 text-sm" : "px-4 text-base"} text-ink transition active:scale-[.98] peer-checked:border-brand peer-checked:bg-tint-purple peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand peer-disabled:cursor-not-allowed peer-disabled:opacity-50`}>
+      <span className={`flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 border-field bg-surface py-3 text-center font-bold ${compact ? "px-2 text-sm" : "px-4 text-base"} text-ink transition active:scale-[.98] peer-checked:border-brand peer-checked:bg-tint-purple peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-brand peer-disabled:cursor-not-allowed peer-disabled:opacity-50`}>
         {checked && <Check size={18} className="shrink-0 text-brand" aria-hidden="true" />}
         {label}
       </span>

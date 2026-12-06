@@ -77,7 +77,7 @@ export function LogsView({ behavior, communication, startWith }: { behavior: Beh
 
   return (
     <div className="space-y-5">
-      <div role="tablist" aria-label={t("logs.title")} className="grid grid-cols-2 gap-2 rounded-full bg-white p-1 shadow-sm">
+      <div role="tablist" aria-label={t("logs.title")} className="grid grid-cols-2 gap-2 rounded-full bg-surface p-1 shadow-sm">
         {(["behavior", "communication"] as const).map((x) => (
           <button key={x} role="tab" type="button" aria-selected={tab === x} onClick={() => setTab(x)}
             className={`flex min-h-11 items-center justify-center gap-2 rounded-full font-bold transition ${tab === x ? "bg-tint-purple text-brand" : "text-ink-soft"}`}>

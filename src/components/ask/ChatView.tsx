@@ -49,7 +49,7 @@ export function ChatView({ starters, available, initial, prefill }: { starters: 
               </div>
               <div role="group" aria-label={t("ask.ideas")} className="flex flex-col gap-2">
                 {starters.map((s) => (
-                  <button key={s} type="button" onClick={() => void chat.send(s)} className="min-h-14 rounded-full border-2 border-tint-purple bg-white px-5 py-3 text-left font-bold text-brand transition hover:border-brand active:scale-[.99]">{s}</button>
+                  <button key={s} type="button" onClick={() => void chat.send(s)} className="min-h-14 rounded-full border-2 border-tint-purple bg-surface px-5 py-3 text-left font-bold text-brand transition hover:border-brand active:scale-[.99]">{s}</button>
                 ))}
               </div>
             </section>

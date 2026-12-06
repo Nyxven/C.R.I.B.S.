@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
-  CHALLENGES, COMM_LEVELS, COMM_TOOLS, JOURNEY_STAGES, PRONOUNS, RELATIONSHIPS, SCHOOL_SETTINGS, SENSORY_KEYS,
+  APP_LANGUAGES, CHALLENGES, COMM_LEVELS, COMM_TOOLS, DIAGNOSED_BY, JOURNEY_STAGES, YES_NO, ageFromBirthDate, PRONOUNS, RELATIONSHIPS, SCHOOL_SETTINGS, SENSORY_KEYS,
   SENSORY_MODES, TAG_NETWORKS, THERAPIST, WANDERING, canFinish, clampStep, emptyData, isSkippable, stepIndex,
   type Option, type OnboardingData,
 } from "@/lib/domain/onboarding";
@@ -24,7 +24,11 @@ const asChoice = <T extends readonly Option[]>(list: T, v: string | null | undef
 type OtherStep = Exclude<SaveStepInput, { step: "about" | "child" }>;
 function toChildPatch(v: OtherStep): repo.ChildPatch {
   switch (v.step) {
-    case "journey": return { journeyStage: nul(v.data.journeyStage) };
+    case "journey":
+      return {
+        journeyStage: nul(v.data.journeyStage), diagnosedBy: nul(v.data.diagnosedBy), diagnosis: nul(v.data.diagnosis),
+        takesMedication: nul(v.data.takesMedication), medications: nul(v.data.medications),
+      };
     case "communication": return { communicationLevel: nul(v.data.communicationLevel), commTools: v.data.commTools };
     case "sensory": {
       // "No strong reaction" is the same as not answering, so only real answers are stored.
@@ -50,9 +54,12 @@ export async function saveStep(userId: string, input: unknown, opts: { advance?:
   const v = p.data;
 
   if (v.step === "about") {
-    await repo.upsertProfile(userId, { displayName: v.data.displayName, relationship: v.data.relationship });
+    await repo.upsertProfile(userId, { displayName: v.data.displayName, relationship: v.data.relationship, language: v.data.language });
   } else if (v.step === "child") {
-    const patch = { nickname: v.data.nickname, ageYears: v.data.ageYears, pronouns: nul(v.data.pronouns) };
+    // A birthday wins over a typed age, so the age stays right as the child grows.
+    const birthDate = nul(v.data.birthDate);
+    const ageYears = birthDate ? ageFromBirthDate(birthDate) : v.data.ageYears;
+    const patch = { nickname: v.data.nickname, birthDate, ageYears, pronouns: nul(v.data.pronouns) };
     const existing = await repo.getChild(userId);
     if (existing) await repo.updateChild(userId, existing.id, patch);
     else await repo.insertChild(userId, randomUUID(), patch);
@@ -101,11 +108,17 @@ export async function loadOnboarding(userId: string, fallbackName: string): Prom
   const contact = c ? await repo.getContact(c.id) : undefined;
   const d = emptyData(p?.displayName ?? fallbackName);
   d.relationship = asChoice(RELATIONSHIPS, p?.relationship);
+  d.language = asChoice(APP_LANGUAGES, p?.language) || "en";
   if (c) {
     d.nickname = c.nickname;
-    d.ageYears = c.ageYears;
+    d.birthDate = c.birthDate ?? "";
+    d.ageYears = c.birthDate ? ageFromBirthDate(c.birthDate) ?? c.ageYears : c.ageYears;
     d.pronouns = asChoice(PRONOUNS, c.pronouns);
     d.journeyStage = asChoice(JOURNEY_STAGES, c.journeyStage);
+    d.diagnosedBy = asChoice(DIAGNOSED_BY, c.diagnosedBy);
+    d.diagnosis = c.diagnosis ?? "";
+    d.takesMedication = asChoice(YES_NO, c.takesMedication);
+    d.medications = c.medications ?? "";
     d.communicationLevel = asChoice(COMM_LEVELS, c.communicationLevel);
     d.commTools = (c.commTools ?? []).filter((t) => COMM_TOOLS.some((o) => o.value === t)) as OnboardingData["commTools"];
     for (const k of SENSORY_KEYS) {

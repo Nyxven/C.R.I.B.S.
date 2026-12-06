@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ageFromBirthDate, birthDateProblem,
   STEPS, STEP_FIELDS, STEP_IDS, canFinish, clampStep, emptyData, isDataStep, isSkippable, normalizePhone,
   pickStep, resetStep, reviewSections, stepIndex, toggleValue, ageText, valuesOf, RELATIONSHIPS, appendIdea, CALMING_IDEAS, INTEREST_IDEAS,
 } from "./onboarding";
@@ -36,7 +37,7 @@ describe("answers", () => {
   });
   it("picks one step's answers", () => {
     const d = { ...emptyData("Ana"), nickname: "Bo", ageYears: 6, calming: "music" };
-    expect(pickStep(d, "child")).toEqual({ nickname: "Bo", ageYears: 6, pronouns: "" });
+    expect(pickStep(d, "child")).toEqual({ nickname: "Bo", birthDate: "", ageYears: 6, pronouns: "" });
   });
   it("resets a step to what was saved", () => {
     const saved = { ...emptyData("Ana"), calming: "music" };
@@ -81,6 +82,38 @@ describe("ageText", () => {
   });
 });
 
+describe("birthday", () => {
+  const now = new Date("2026-12-07T04:00:00Z"); // Dec 7, noon in Manila
+  it("works out whole years, counting the birthday itself", () => {
+    expect(ageFromBirthDate("2020-12-07", now)).toBe(6);
+    expect(ageFromBirthDate("2020-12-08", now)).toBe(5);
+    expect(ageFromBirthDate("2026-01-01", now)).toBe(0);
+  });
+  it("uses the Philippine calendar day", () => {
+    expect(ageFromBirthDate("2020-12-08", new Date("2026-12-07T17:00:00Z"))).toBe(6); // already Dec 8 in Manila
+  });
+  it("rejects impossible, future and too-old dates; empty is fine", () => {
+    expect(ageFromBirthDate("2021-02-30", now)).toBeNull();
+    expect(birthDateProblem("2021-02-30", now)).toBe("Please pick a real date.");
+    expect(birthDateProblem("2027-01-01", now)).toBe("That date is in the future.");
+    expect(birthDateProblem("2000-01-01", now)).toBe("This guide is for children up to 18.");
+    expect(birthDateProblem("", now)).toBeNull();
+    expect(birthDateProblem("2019-05-03", now)).toBeNull();
+  });
+});
+
+describe("diagnosis and medication in the review", () => {
+  it("lists who diagnosed, what, and medicines only when Yes", () => {
+    const d = { ...emptyData("Ana"), nickname: "Bo", journeyStage: "diagnosed" as const, diagnosedBy: "developmental_pediatrician" as const,
+      diagnosis: "ASD level 1", takesMedication: "yes" as const, medications: "Melatonin" };
+    const j = reviewSections(d, "CRIBS")[2].lines;
+    expect(j).toContainEqual({ label: "Diagnosed by", value: "Developmental pediatrician" });
+    expect(j).toContainEqual({ label: "Diagnosis", value: "ASD level 1" });
+    expect(j).toContainEqual({ label: "Medication", value: "Yes: Melatonin" });
+    expect(reviewSections({ ...d, takesMedication: "no" }, "CRIBS")[2].lines).toContainEqual({ label: "Medication", value: "No" });
+  });
+});
+
 describe("reviewSections", () => {
   it("shows only what was answered and names the tag", () => {
     const d = {
@@ -90,7 +123,7 @@ describe("reviewSections", () => {
     };
     const s = reviewSections(d, "CRIBS");
     expect(s).toHaveLength(9);
-    expect(s[0].lines).toEqual([{ label: "Your name", value: "Ana" }, { label: "You are their", value: "mother" }]);
+    expect(s[0].lines).toEqual([{ label: "Language", value: "English" }, { label: "Your name", value: "Ana" }, { label: "You are their", value: "mother" }]);
     expect(s[2].lines).toEqual([]); // journey skipped
     expect(s[4].lines).toEqual([{ label: "Sounds", value: "Avoids it" }]);
     expect(s[6].lines[0].value).toBe("Sleep, Meltdowns");

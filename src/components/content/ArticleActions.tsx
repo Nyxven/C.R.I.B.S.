@@ -12,12 +12,12 @@ export function ArticleActions({ slug, initial }: { slug: string; initial: { sav
     <section aria-label={t("article.progress")} className="space-y-2">
       <div className="flex gap-3">
         <button type="button" onClick={a.toggleRead} aria-pressed={a.read}
-          className={`${base} ${a.read ? "border-mint-dark bg-tint-mint text-ink" : "border-field bg-white text-ink"}`}>
+          className={`${base} ${a.read ? "border-mint-dark bg-tint-mint text-ink" : "border-field bg-surface text-ink"}`}>
           {a.read ? <Check size={20} aria-hidden="true" /> : <Circle size={20} aria-hidden="true" />}
           {a.read ? t("article.read") : t("article.markRead")}
         </button>
         <button type="button" onClick={a.toggleSaved} aria-pressed={a.saved}
-          className={`${base} ${a.saved ? "border-brand bg-tint-purple text-ink" : "border-field bg-white text-ink"}`}>
+          className={`${base} ${a.saved ? "border-brand bg-tint-purple text-ink" : "border-field bg-surface text-ink"}`}>
           {a.saved ? <BookmarkCheck size={20} aria-hidden="true" /> : <Bookmark size={20} aria-hidden="true" />}
           {a.saved ? t("article.saved") : t("article.save")}
         </button>

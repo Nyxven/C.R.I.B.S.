@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Baby, Bell, BookOpen, Bookmark, ChevronRight, ClipboardList, Plus, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
+import { Baby, Bell, BookOpen, Bookmark, ChevronRight, ClipboardList, Phone, Plus, ShieldCheck, SlidersHorizontal, Users } from "lucide-react";
 import { DEFAULT_LAYOUT, visibleSections, type HomeSection } from "@/lib/domain/homeLayout";
 import { getPreferences } from "@/server/account/service";
 import { getLogs } from "@/server/logs/service";
@@ -51,14 +51,21 @@ export default async function Home() {
   const sections: Record<HomeSection, React.ReactNode> = {
     // Child safety first: the research found wandering is parents' sharpest worry.
     safety: (
+      <>
       <Link href="/find" className="find-card rise" data-tour="find-card">
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-coral-dark" aria-hidden="true"><ShieldCheck size={22} /></span>
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-coral-dark" aria-hidden="true"><ShieldCheck size={22} /></span>
         <span className="min-w-0 flex-1">
           <span className="block font-display text-base font-bold leading-tight text-ink">{child ? t("home.safeTitle", { child }) : t("home.safeTitleDefault")}</span>
           <span className="block text-sm text-ink-soft">{t("home.safeBody")}</span>
         </span>
         <ChevronRight size={20} className="shrink-0 text-coral-dark" aria-hidden="true" />
       </Link>
+      <Link href="/hotlines" className="list-group list-row rise mt-3">
+        <span className="row-icon !bg-tint-coral !text-coral-dark" aria-hidden="true"><Phone size={20} /></span>
+        <span className="min-w-0 flex-1"><span className="row-title block">{t("home.hotlines")}</span><span className="row-sub block">{t("home.hotlinesSub")}</span></span>
+        <ChevronRight size={20} className="shrink-0 text-ink-soft" aria-hidden="true" />
+      </Link>
+      </>
     ),
     recommended: (
       rec.guides.length > 0 ? (
@@ -82,7 +89,7 @@ export default async function Home() {
       ) : null
     ),
     logs: (
-      <section aria-labelledby="logs-title" className="find-card rise flex-col items-stretch !bg-white" style={{ borderColor: "var(--color-line)" }}>
+      <section aria-labelledby="logs-title" className="find-card rise flex-col items-stretch !bg-surface" style={{ borderColor: "var(--color-line)" }}>
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tint-coral text-ink" aria-hidden="true"><ClipboardList size={22} /></span>
             <div className="min-w-0 flex-1">
@@ -106,7 +113,7 @@ export default async function Home() {
             return (
               <li key={m.id}>
                 <Link href={`/learn/${m.id}`} className={`flex h-full min-h-40 flex-col justify-between rounded-3xl p-4 shadow-sm transition-transform duration-150 active:scale-[.98] ${box}`}>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-ink shadow-sm"><Icon size={22} aria-hidden="true" /></span>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-surface text-ink shadow-sm"><Icon size={22} aria-hidden="true" /></span>
                   <span>
                     <span className="block font-display text-lg font-bold leading-tight">{localModule(m, locale).shortName}</span>
                     <span className="mt-1 block text-sm font-semibold text-ink-soft">{localProgress(moduleProgress(m.articles.map((a) => a.slug), entries), locale)}</span>
@@ -141,10 +148,10 @@ export default async function Home() {
           <p className="text-lg font-bold text-coral-dark">{child ? t("home.youAnd", { child }) : t("home.youAndDefault")}</p>
           <div className="ribbon-bar w-24" aria-hidden="true" />
         </div>
-        <Link href="/notifications" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-white text-ink shadow-sm"
+        <Link href="/notifications" className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink shadow-sm"
           aria-label={unread > 0 ? t("home.notifNew", { n: unread }) : t("home.notifNone")}>
           <Bell size={22} aria-hidden="true" />
-          {unread > 0 && <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-brand px-1 text-xs font-extrabold text-white" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
+          {unread > 0 && <span className="absolute -right-1 -top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-brand-solid px-1 text-xs font-extrabold text-white" aria-hidden="true">{unread > 9 ? "9+" : unread}</span>}
         </Link>
       </header>
 
@@ -154,7 +161,7 @@ export default async function Home() {
       {/* The person's own order and choice of sections (Settings > Customize Home). */}
       {visibleSections(layout).map((id) => <div key={id}>{sections[id]}</div>)}
 
-      <Link href="/settings/home" className="mx-auto flex min-h-11 w-fit items-center gap-2 rounded-full px-4 text-sm font-bold text-brand hover:bg-white"><SlidersHorizontal size={16} aria-hidden="true" /> {t("home.customize")}</Link>
+      <Link href="/settings/home" className="mx-auto flex min-h-11 w-fit items-center gap-2 rounded-full px-4 text-sm font-bold text-brand hover:bg-surface"><SlidersHorizontal size={16} aria-hidden="true" /> {t("home.customize")}</Link>
     </div>
   );
 }

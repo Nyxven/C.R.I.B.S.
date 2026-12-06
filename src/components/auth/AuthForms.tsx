@@ -15,7 +15,7 @@ function Shell({ title, sub, children }: { title: string; sub?: string; children
   return (
     <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center px-5 py-8">
       <Link href="/" className="mb-6 flex items-center gap-2 self-start rounded-xl"><Logo size={48} alt="" /><span className="font-display text-xl font-bold">C.R.I.B.S.</span></Link>
-      <div className="rise overflow-hidden rounded-3xl border border-line bg-white shadow-[0_18px_40px_-28px_rgba(55,47,74,.55)]">
+      <div className="rise overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_18px_40px_-28px_rgba(55,47,74,.55)]">
         <div className="ribbon-bar rounded-none" aria-hidden="true" />
         <div className="space-y-5 p-6 sm:p-8">
           <div className="space-y-1">
